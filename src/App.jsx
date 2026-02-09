@@ -1,35 +1,56 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+function App () {
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+  const [counter,setCounter] = useState(0)
+  const [data,setData] = useState(0)
+
+  useEffect(()=> {
+      // callOnce();
+      counterFunction();
+  },[counter])
+
+
+function counterFunction() {
+  console.log("counter function", counter);
 }
 
-export default App
+  function callOnce () {
+    console.log("callOnce function called");
+  }
+
+  return (
+    <div>
+      <h1>useEffect Hook</h1>
+      <button onClick={()=>setCounter(counter+1)}>Counter {counter} </button>
+      <button onClick={()=>setData(counter+1)}>Data {data} </button>
+    </div>
+  ) 
+}
+
+export default App;
+
+//Syntax:- useEffect(pass function as parameter, dependency)
+
+// useEffect(()=> {
+//   //Write your Code
+
+// },[state or props])
+
+// Handling Dependancy
+// Basic use of useEffect:- Prevent Extra rendering of component on state
+// useEffect(()=> {
+//   //call every time
+// })
+
+// useEffect(()=> {
+//   //call only once
+// },[])
+
+// useEffect(()=> {
+//   // call on changing both state
+// },[state1,state2])
+
+// useEffect(()=> {
+//  //call on changes props
+// },[prop1, prop2])
